@@ -232,6 +232,31 @@ footer {
 .home-link a:hover {
     color: #f0e7d4;
 }
+    .secret-transmission {
+    margin-top: 25px;
+    padding: 18px;
+    border: 1px solid #665a48;
+    background: rgba(217, 78, 69, 0.06);
+    text-align: left;
+}
+
+.secret-transmission small {
+    color: #d94e45;
+    letter-spacing: 2px;
+}
+
+.secret-transmission p {
+    color: #f0e7d4;
+    line-height: 1.8;
+    font-family: "Courier New", monospace;
+}
+    .secret-transmission {
+    display: none;
+}
+
+.message.show .secret-transmission {
+    display: block;
+}
 </style>
 </head>
 
@@ -313,6 +338,14 @@ footer {
         </p>
 
         <small>— THE NIGHT OPERATOR</small>
+        <div class="secret-transmission">
+    <small>UNKNOWN SIGNAL // FREQUENCY 11</small>
+    <p>
+        The station was never empty.
+        Someone has been listening from the other side.
+        If you hear this again, do not answer.
+    </p>
+</div>
 
         <button class="reset" id="resetButton">
             RESET RECEIVER
