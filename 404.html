@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10100f">
+<title>STATION 11 — Lost Signal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #10100f;
+    color: #f0e7d4;
+    font-family: Georgia, serif;
+    padding: 25px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #39332d;
+    padding-bottom: 18px;
+}
+
+.logo {
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.rec {
+    color: #e05a50;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1050px;
+    margin: 75px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.signal {
+    color: #d94e45;
+    font: 12px monospace;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(55px, 8vw, 90px);
+    margin: 20px 0 5px;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #bdb3a2;
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+.description {
+    color: #bdb3a2;
+    line-height: 1.9;
+    margin: 30px 0;
+}
+
+.radio {
+    background: #211f1b;
+    border: 1px solid #665a48;
+    border-radius: 8px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 15px 45px #0008;
+}
+
+.radio-title {
+    font: 12px monospace;
+    letter-spacing: 3px;
+    color: #bdb3a2;
+}
+
+.dial {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    margin: 30px auto;
+    border: 9px solid #665a48;
+    background: radial-gradient(circle, #39342c, #141311);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 20px #000;
+}
+
+.dial-inner {
+    width: 110px;
+    height: 110px;
+    border: 2px solid #a99d88;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f0e7d4;
+    font: 17px monospace;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #d94e45;
+    cursor: pointer;
+}
+
+.frequency {
+    display: flex;
+    justify-content: space-between;
+    font: 11px monospace;
+    color: #bdb3a2;
+    margin: 10px 0 25px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #d94e45;
+    background: #963b34;
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+button:hover {
+    background: #b74b42;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #f0e7d4;
+    outline-offset: 5px;
+}
+
+.message {
+    display: none;
+    text-align: left;
+    border-top: 1px solid #665a48;
+    margin-top: 25px;
+    padding-top: 20px;
+    color: #f0e7d4;
+    line-height: 1.8;
+}
+
+.message.show {
+    display: block;
+}
+
+.message small {
+    color: #d94e45;
+    font-family: monospace;
+}
+
+.home {
+    display: inline-block;
+    margin-top: 25px;
+    color: #f0e7d4;
+    text-decoration: none;
+    border-bottom: 1px solid #d94e45;
+    padding-bottom: 5px;
+}
+
+.reset {
+    margin-top: 12px;
+    background: transparent;
+    border-color: #665a48;
+}
+
+footer {
+    text-align: center;
+    color: #776e60;
+    font: 11px monospace;
+    letter-spacing: 2px;
+    margin-top: 65px;
+}
+
+@media (max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+        margin: 55px auto;
+        gap: 35px;
+    }
+
+    h1 {
+        font-size: 55px;
+    }
+
+    .radio {
+        padding: 25px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">S11 // NIGHT BROADCAST</div>
+    <div class="rec">● REC</div>
+</header>
+
+<main>
+
+<section>
+    <div class="signal">● SIGNAL DETECTED</div>
+
+    <h1>STATION 11</h1>
+
+    <div class="subtitle">THE LAST TRANSMISSION</div>
+
+    <p class="description">
+        YOU FOUND US.<br><br>
+        But this address is no longer on the air.
+        The page you were searching for has disappeared
+        into the static. Yet the receiver is still warm.
+    </p>
+
+    <p class="signal">ONE FINAL TRANSMISSION REMAINS.</p>
+
+    <a class="home" href="/">
+        ← RETURN TO THE MAIN STATION
+    </a>
+</section>
+
+<section class="radio" aria-label="Radio receiver">
+
+    <div class="radio-title">SHORTWAVE RECEIVER // S11</div>
+
+    <div class="dial" aria-hidden="true">
+        <div class="dial-inner" id="dialNumber">
+            11.0
+        </div>
+    </div>
+
+    <label for="tuner">TUNE THE FREQUENCY</label>
+
+    <input
+        type="range"
+        id="tuner"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="Radio frequency tuner"
+    >
+
+    <div class="frequency">
+        <span>10.0 MHz</span>
+        <span>11.0 MHz</span>
+        <span>12.0 MHz</span>
+    </div>
+
+    <button id="tuneButton">
+        TUNE TO THE LAST TRANSMISSION
+    </button>
+
+    <div class="message" id="message" aria-live="polite">
+        <small>TRANSMISSION RECOVERED // 03:17 AM</small>
+
+        <p>
+            "If someone is listening...
+            I have been waiting here for a very long time.
+            The station is empty. The lights are gone.
+            But every night, the receiver turns itself on."
+        </p>
+
+        <p>
+            "You should not have followed the signal.
+            But since you're here...
+            remember this frequency."
+        </p>
+
+        <small>— THE NIGHT OPERATOR</small>
+
+        <button class="reset" id="resetButton">
+            RESET RECEIVER
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    STATION 11 // END OF BROADCAST
+</footer>
+
+<script>
+const tuner = document.getElementById("tuner");
+const dialNumber = document.getElementById("dialNumber");
+const message = document.getElementById("message");
+const tuneButton = document.getElementById("tuneButton");
+const resetButton = document.getElementById("resetButton");
+
+tuner.addEventListener("input", function() {
+    const frequency = 10 + (this.value / 100) * 2;
+    dialNumber.textContent = frequency.toFixed(1);
+});
+
+tuneButton.addEventListener("click", function() {
+    if (Math.abs(Number(tuner.value) - 50) <= 5) {
+        message.classList.add("show");
+        tuneButton.textContent = "TRANSMISSION RECOVERED";
+    } else {
+        message.classList.remove("show");
+        tuneButton.textContent = "SIGNAL NOT FOUND — KEEP TUNING";
+    }
+});
+
+resetButton.addEventListener("click", function() {
+    tuner.value = 50;
+    dialNumber.textContent = "11.0";
+    message.classList.remove("show");
+    tuneButton.textContent = "TUNE TO THE LAST TRANSMISSION";
+    tuner.focus();
+});
+</script>
+
+</body>
+</html>
