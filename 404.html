@@ -257,6 +257,20 @@ footer {
 .message.show .secret-transmission {
     display: block;
 }
+    @keyframes signalFlicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+.rec {
+    animation: signalFlicker 2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rec {
+        animation: none;
+    }
+}
 </style>
 </head>
 
